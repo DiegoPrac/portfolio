@@ -1,5 +1,45 @@
 [
   {
+    "id": "roboclash-2026-sumo",
+    "title": "Juara 1 Sumo – RoboClash 2026",
+    "issuer": "Laboratorium Pertanian Cerdas · Fasilkom UNEJ",
+    "date": "28–29 November 2026",
+    "category": "prestasi",
+    "note": "Penghargaan tim; cuplikan piagam tanpa tanda tangan dan nomor identitas pihak lain. Piagam tidak mencantumkan nama anggota.",
+    "image": "assets/certificates/roboclash-2026-sumo.jpg",
+    "file": "assets/certificates/roboclash-2026-sumo.jpg"
+  },
+  {
+    "id": "roboclash-2026-rc-car",
+    "title": "Juara 1 RC Car – RoboClash 2026",
+    "issuer": "Laboratorium Pertanian Cerdas · Fasilkom UNEJ",
+    "date": "28–29 November 2026",
+    "category": "prestasi",
+    "note": "Penghargaan tim; cuplikan piagam tanpa tanda tangan dan nomor identitas pihak lain. Piagam tidak mencantumkan nama anggota.",
+    "image": "assets/certificates/roboclash-2026-rc-car.jpg",
+    "file": "assets/certificates/roboclash-2026-rc-car.jpg"
+  },
+  {
+    "id": "komdigi-intermediate-nasional",
+    "title": "Intermediate Assistant Web Developer – Nasional",
+    "issuer": "Komdigi · Digital Talent Academy",
+    "date": "23 September 2026",
+    "category": "teknis",
+    "note": "Digital Talent Scholarship 2026 · 12,5 jam pelatihan; pemrograman terstruktur, best practices dan library.",
+    "image": "assets/certificates/komdigi-intermediate-nasional-preview.png",
+    "file": "assets/certificates/komdigi-intermediate-nasional.pdf"
+  },
+  {
+    "id": "komdigi-intermediate-dex-unej",
+    "title": "Intermediate Assistant Web Developer – DEX UNEJ",
+    "issuer": "Komdigi · Digital Talent Academy · Universitas Jember",
+    "date": "5 Oktober 2026",
+    "category": "teknis",
+    "note": "Digital Talent Scholarship 2026 · 12,5 jam pelatihan; pemrograman terstruktur, best practices dan library.",
+    "image": "assets/certificates/komdigi-intermediate-dex-unej-preview.png",
+    "file": "assets/certificates/komdigi-intermediate-dex-unej.pdf"
+  },
+  {
     "id": "cyber-pre-security",
     "title": "Pre-Security",
     "issuer": "Cyber Academy Indonesia",

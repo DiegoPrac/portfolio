@@ -1,12 +1,63 @@
 [
   {
+    "id": "garudahub",
+    "title": "GarudaHub",
+    "category": "web",
+    "label": "FULL-STACK · PWEB",
+    "image": "assets/garudahub-overview.svg",
+    "alt": "Diagram konsep GarudaHub",
+    "description": "Marketplace lelang proyek IT berbasis Laravel dan MySQL.",
+    "tech": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Blade",
+      "PHPUnit"
+    ],
+    "role": "Pengembang utama proyek akademik",
+    "features": [
+      "Autentikasi, otorisasi dan CRUD proyek",
+      "Bidding, pemilihan pemenang dan rating",
+      "Pengujian keamanan dan deployment"
+    ],
+    "learning": "MVC, Eloquent ORM, pengujian otomatis, Git dan keamanan web.",
+    "repository": "https://github.com/DiegoPrac/garuda-hub-laravel",
+    "demo": "https://garudahub-demo.my.id",
+    "note": "Ilustrasi alur, bukan screenshot."
+  },
+  {
+    "id": "tigerlog",
+    "title": "TigerLog Retro Garage",
+    "category": "web",
+    "label": "WEB · UTS PRAKTIKUM",
+    "image": "assets/tigerlog-dashboard.png",
+    "alt": "Dashboard TigerLog dari repository",
+    "description": "Jurnal perawatan motor klasik Honda Tiger 2000 dengan Laravel MVC.",
+    "tech": [
+      "PHP",
+      "Laravel",
+      "Blade",
+      "CSS"
+    ],
+    "role": "Pengembang proyek individu",
+    "features": [
+      "Dashboard, profil, pengelolaan dan login simulasi",
+      "Route, controller, request dan Blade",
+      "Contoh data servis berbasis array PHP"
+    ],
+    "learning": "Pemisahan logika dan tampilan dalam MVC.",
+    "repository": "https://github.com/DiegoPrac/UTS_PWEB_252410102108",
+    "demo": "",
+    "note": "Prototipe tanpa database, CRUD atau autentikasi akun sebenarnya."
+  },
+  {
     "id": "bombobites",
     "title": "BomboBites",
     "category": "web",
     "label": "WEB DEVELOPMENT",
     "image": "assets/bombobites.png",
     "alt": "Halaman utama website BomboBites",
-    "description": "Website pre-order bomboloni dengan katalog produk dan alur pemesanan melalui Google Form.",
+    "description": "Website pre-order bomboloni dengan katalog dan Google Form untuk proyek bisnis finalis ICE 6.0 (Oktober 2026).",
     "tech": [
       "HTML",
       "CSS",
@@ -22,7 +73,81 @@
     "learning": "Saya belajar menyusun halaman web, menyesuaikan tampilan untuk HP, dan membaca data menu dari JSON.",
     "repository": "https://github.com/DiegoPrac/BomboBites",
     "demo": "https://diegoprac.github.io/BomboBites/",
-    "note": ""
+    "note": "Finalis ICE 6.0."
+  },
+  {
+    "id": "project-aegis",
+    "title": "Project Aegis",
+    "category": "security",
+    "label": "KEAMANAN INFORMASI · DDKI",
+    "image": "assets/aegis-overview.svg",
+    "alt": "Diagram konseptual segmentasi jaringan",
+    "description": "Audit dan rancangan arsitektur keamanan berbasis RBAC, least privilege dan segmentasi jaringan.",
+    "tech": [
+      "Docker",
+      "RBAC",
+      "Least Privilege"
+    ],
+    "role": "Peserta proyek akademik",
+    "features": [
+      "Otorisasi dan pembatasan peran",
+      "Isolasi container dan segmentasi zona",
+      "Deny-by-default dan audit log"
+    ],
+    "learning": "Prinsip keamanan berlapis dan pembatasan akses.",
+    "repository": "",
+    "demo": "",
+    "note": "Diagram konsep, bukan pengujian sistem produksi."
+  },
+  {
+    "id": "smart-watering",
+    "title": "Smart Plant Watering System",
+    "category": "embedded",
+    "label": "EMBEDDED SYSTEMS · PROYEK TIM",
+    "image": "assets/watering-overview.svg",
+    "alt": "Diagram sensor, ESP32 dan pompa",
+    "description": "Prototipe penyiram tanaman otomatis dan manual berbasis ESP32.",
+    "tech": [
+      "ESP32",
+      "C++",
+      "DHT11",
+      "OLED",
+      "Relay"
+    ],
+    "role": "Anggota tim proyek Embedded Systems",
+    "features": [
+      "Sensor tanah dan suhu/kelembapan udara",
+      "Pompa otomatis dan mode manual",
+      "OLED status dan timer non-blocking dengan millis()"
+    ],
+    "learning": "Integrasi sensor, aktuator, logika kontrol dan pengujian prototipe.",
+    "repository": "",
+    "demo": "",
+    "note": "Ilustrasi arsitektur alat."
+  },
+  {
+    "id": "taniakses",
+    "title": "TaniAkses Jember",
+    "category": "web",
+    "label": "FRONTEND · PROTOTIPE AKADEMIK",
+    "image": "assets/taniakses-overview.svg",
+    "alt": "Diagram konsep informasi harga dan pasar hasil tani",
+    "description": "Prototipe website informasi harga dan pasar hasil tani untuk mendemonstrasikan solusi digital bagi petani.",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "role": "Pengembangan prototipe akademik",
+    "features": [
+      "Informasi harga contoh",
+      "Katalog hasil tani fiktif dan filter",
+      "Simulasi kontak tanpa mengirim pesan"
+    ],
+    "learning": "Menerjemahkan masalah pengguna menjadi fitur antarmuka.",
+    "repository": "https://github.com/DiegoPrac/taniakses-jember",
+    "demo": "",
+    "note": "Data fiktif, bukan realtime; tanpa backend atau transaksi nyata."
   },
   {
     "id": "mybibit",

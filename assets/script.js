@@ -60,7 +60,7 @@ function renderProjects() {
     const tone = {
       web: "image-bombo",
       desktop: "image-bibit",
-      cli: "image-agro",
+      cli: "image-agro", security: "image-bombo", embedded: "image-bibit",
     };
     const imageBox = element("div", "project-image " + tone[project.category]);
     const image = element("img");
@@ -79,7 +79,7 @@ function renderProjects() {
       tags(project.tech),
     );
     const actions = element("div", "project-actions");
-    actions.append(
+    if (project.demo || project.repository) actions.append(
       externalLink(
         project.demo ? "Kunjungi website ↗" : "Lihat repository ↗",
         project.demo || project.repository,
@@ -132,7 +132,7 @@ function showDetail(project) {
   if (project.note)
     dialogContent.append(element("p", "dialog-note", project.note));
   const links = element("div", "dialog-links");
-  links.append(externalLink("Repository GitHub ↗", project.repository));
+  if (project.repository) links.append(externalLink("Repository GitHub ↗", project.repository));
   if (project.demo)
     links.append(externalLink("Website langsung ↗", project.demo));
   dialogContent.append(links);
@@ -165,7 +165,7 @@ filters.addEventListener("click", (event) => {
   renderProjects();
 });
 
-// Fetch API + async/await. Bila gagal, tiga kartu HTML awal tetap bisa dibaca.
+// Fetch API + async/await. Bila gagal, kartu HTML awal tetap bisa dibaca.
 async function loadProjects() {
   list.setAttribute("aria-busy", "true");
   try {

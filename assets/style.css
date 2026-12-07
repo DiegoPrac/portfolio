@@ -1552,3 +1552,6 @@ html[data-theme="dark"] dialog::backdrop {
     transition: none;
   }
 }
+
+/* Portfolio December 2026 */
+.award-evidence{display:grid;gap:12px;min-width:0}.award-2026 .award-evidence img{aspect-ratio:auto;object-fit:contain;display:block;width:100%;height:auto}.award-2026 .award-role{display:inline-block;margin-bottom:12px}
