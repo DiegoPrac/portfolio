@@ -532,10 +532,10 @@
             <p class="eyebrow">06 — MARI TERHUBUNG</p>
             <h2>Punya ide?<br /><em>Mari ngobrol.</em></h2>
             <p>
-              Saya terbuka untuk kesempatan magang,<br />kolaborasi proyek, dan
-              bertukar pengetahuan.
+              Saya terbuka untuk pekerjaan part-time fully remote, freelance,
+              dan kolaborasi proyek pengembangan web, software, serta UI/UX.
             </p>
-            <a class="email-link" href="mailto:diegovalentino197@gmail.com"
+            <a class="email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=diegovalentino197%40gmail.com" target="_blank" rel="noopener noreferrer"
               >diegovalentino197@gmail.com ↗</a
             >
             <div class="social-links">
@@ -555,8 +555,10 @@
           </div>
           <form
             id="contact-form"
-            action="mailto:diegovalentino197@gmail.com"
-            method="get"
+            action="#kontak"
+            method="post"
+            data-web3forms-key=""
+            aria-describedby="contact-status"
           >
             <label for="contact-name">Nama kamu</label
             ><input
@@ -585,12 +587,16 @@
               rows="4"
               placeholder="Ceritakan ide atau kesempatan yang ingin dibahas..."
             ></textarea
-            ><button class="button button-dark" type="submit">
-              Buka email ↗
+            >
+            <div hidden><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></div>
+            <button class="button button-dark" type="submit" disabled>
+              Buka draf Gmail ↗
             </button>
-            <p id="contact-status" class="form-note" role="status">
-              Pesan akan dibuka di aplikasi email untuk kamu kirim.
+            <button class="button button-outline" id="copy-contact-message" type="button" style="margin-top: 12px" disabled>Salin isi email</button>
+            <p id="contact-status" class="form-note" role="status" aria-live="polite">
+              Formulir membuka draf Gmail; kamu tetap perlu menekan Kirim di Gmail. Alternatif: salin isi email dan kirim dengan aplikasi email pilihanmu.
             </p>
+            <noscript><p class="form-note">Aktifkan JavaScript untuk memakai formulir atau gunakan tautan alamat email di sebelah.</p></noscript>
           </form>
         </div>
       </section>
