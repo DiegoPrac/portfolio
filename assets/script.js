@@ -200,52 +200,111 @@ copyButton.addEventListener("click", async () => {
 });
 
 const form = document.querySelector("#contact-form");
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
+const contactStatus = document.querySelector("#contact-status");
+const contactSubmit = form.querySelector('button[type="submit"]');
+const copyMessage = document.querySelector("#copy-contact-message");
+const recipient = "diegovalentino197@gmail.com";
+// Web3Forms: isi data-web3forms-key setelah pemilik memperoleh key untuk alamat di atas.
+// Key formulir bersifat publik, bukan kredensial server. Jangan aktifkan sebelum diverifikasi.
+const accessKey = (form.dataset.web3formsKey || "").trim();
+let contactBusy = false;
+let lastAccepted = "";
+contactSubmit.disabled = false;
+if (copyMessage) copyMessage.disabled = false;
+if (accessKey) {
+  contactSubmit.textContent = "Kirim pesan";
+  contactStatus.textContent = "Pesan dikirim melalui Web3Forms. Alternatif: salin isi email dan kirim secara manual.";
+}
+function contactDetails() {
+  if (!form.reportValidity()) return null;
   const name = form.elements.name.value.trim();
   const email = form.elements.email.value.trim();
   const message = form.elements.message.value.trim();
-  const status = document.querySelector("#contact-status");
-  if (!name || message.length < 10) {
-    status.textContent = "Isi nama dan pesan minimal 10 karakter.";
+  if (!name || !email || message.length < 10) {
+    contactStatus.textContent = "Isi nama, email yang valid, dan pesan minimal 10 karakter.";
+    return null;
+  }
+  if (form.elements.botcheck?.checked) {
+    contactStatus.textContent = "Formulir tidak dapat diproses.";
+    return null;
+  }
+  return {
+    name, email, message,
+    subject: "Kontak portofolio dari " + name.replace(/[\r\n]/g, " "),
+    body: "Nama: " + name + "\nEmail: " + email + "\n\n" + message,
+  };
+}
+function openGmail(details) {
+  const url = new URL("https://mail.google.com/mail/");
+  url.search = new URLSearchParams({ view: "cm", fs: "1", to: recipient, su: details.subject, body: details.body });
+  // Navigasi tab saat ini agar tidak bergantung pada popup atau handler mailto.
+  contactStatus.textContent = "Membuka draf Gmail. Pesan belum dikirim; tekan Kirim di Gmail.";
+  window.location.assign(url.href);
+}
+copyMessage?.addEventListener("click", async () => {
+  const details = contactDetails();
+  if (!details) return;
+  const text = "Kepada: " + recipient + "\nSubjek: " + details.subject + "\n\n" + details.body;
+  try {
+    await navigator.clipboard.writeText(text);
+    contactStatus.textContent = "Isi email disalin. Tempel ke aplikasi email lalu kirim.";
+  } catch {
+    // Tetap dapat disalin manual ketika clipboard diblokir.
+    const draft = document.createElement("textarea");
+    draft.value = text;
+    draft.readOnly = true;
+    draft.setAttribute("aria-label", "Draf email untuk disalin");
+    const previous = form.querySelector("#manual-contact-draft");
+    previous?.remove();
+    draft.id = "manual-contact-draft";
+    form.append(draft);
+    draft.select();
+    contactStatus.textContent = "Salin draf yang dipilih secara manual, lalu kirim lewat email.";
+  }
+});
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (contactBusy) return;
+  const details = contactDetails();
+  if (!details) return;
+  if (!accessKey && form.dataset.mode !== "server") {
+    openGmail(details);
     return;
   }
-  // Versi Laravel menyimpan pesan melalui POST dengan CSRF; versi statis membuka email.
-  if (form.dataset.mode === "server") {
-    const submit = form.querySelector('button[type="submit"]');
-    submit.disabled = true;
-    status.textContent = "Mengirim pesan...";
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
-      });
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({}));
-        throw new Error(
-          response.status === 429
-            ? "Terlalu banyak pesan. Coba lagi nanti."
-            : error.message || "Pesan belum tersimpan. Coba lagi.",
-        );
-      }
-      status.textContent =
-        "Pesan tersimpan. Terima kasih sudah menghubungi saya.";
-      form.reset();
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      submit.disabled = false;
+  const fingerprint = JSON.stringify([details.name, details.email, details.message]);
+  if (lastAccepted === fingerprint) {
+    contactStatus.textContent = "Pesan yang sama sudah diterima layanan. Ubah isi jika ingin mengirim pesan baru.";
+    return;
+  }
+  contactBusy = true;
+  contactSubmit.disabled = true;
+  form.setAttribute("aria-busy", "true");
+  contactStatus.textContent = "Mengirim pesan...";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const server = form.dataset.mode === "server";
+    const payload = server ? new FormData(form) : new FormData();
+    if (!server) {
+      Object.entries({ access_key: accessKey, name: details.name, email: details.email, message: details.message, subject: details.subject, from_name: "Portfolio Diego" }).forEach(([key, value]) => payload.append(key, value));
     }
-    return;
+    const response = await fetch(server ? form.action : "https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: payload,
+      signal: controller.signal,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || (!server && result.success !== true)) throw new Error("Not accepted");
+    lastAccepted = fingerprint;
+    contactStatus.textContent = server ? "Pesan tersimpan." : "Pesan diterima layanan pengiriman. Terima kasih!";
+    form.reset();
+  } catch {
+    contactStatus.textContent = "Pengiriman belum dapat dipastikan. Jangan langsung kirim ulang; kamu bisa menyalin isi email sebagai alternatif.";
+  } finally {
+    clearTimeout(timeout);
+    contactBusy = false;
+    contactSubmit.disabled = false;
+    form.removeAttribute("aria-busy");
   }
-  const subject = encodeURIComponent("Kontak portofolio dari " + name);
-  const body = encodeURIComponent(
-    "Nama: " + name + "\nEmail: " + email + "\n\n" + message,
-  );
-  window.location.href =
-    "mailto:diegovalentino197@gmail.com?subject=" + subject + "&body=" + body;
-  status.textContent =
-    "Draf dibuka di aplikasi email. Jika tidak terbuka, gunakan tautan email di sebelah formulir.";
 });
