@@ -1,5 +1,57 @@
 [
   {
+    "id": "bombobites-shopify",
+    "title": "BomboBites — Shopify Demo Store",
+    "category": "web",
+    "label": "SHOPIFY · AI-ASSISTED DEMO",
+    "image": "assets/bombobites-shopify.jpg",
+    "alt": "Screenshot halaman utama demo Shopify BomboBites",
+    "description": "Demo storefront makanan dan minuman: kustomisasi Horizon, katalog, koleksi, varian, dan tampilan responsif.",
+    "tech": [
+      "Shopify",
+      "Horizon",
+      "Liquid",
+      "JSON",
+      "CSS"
+    ],
+    "role": "Proyek portofolio pribadi dengan bantuan AI",
+    "features": [
+      "Kustomisasi tema Horizon dan custom Liquid sections",
+      "Katalog, collections, product variants, dan dokumentasi cart",
+      "Tampilan responsif desktop dan mobile"
+    ],
+    "learning": "Praktik kustomisasi tema Shopify, pengelolaan katalog, dan evaluasi tampilan storefront dengan bantuan AI.",
+    "repository": "",
+    "demo": "",
+    "note": "Development store dengan tema draft, bukan proyek klien atau toko komersial; akses dibatasi. Screenshot storefront tersedia di atas."
+  },
+  {
+    "id": "tigerlog-shopify",
+    "title": "TigerLog Garage — Shopify Demo Store",
+    "category": "web",
+    "label": "SHOPIFY · AI-ASSISTED DEMO",
+    "image": "assets/tigerlog-shopify.jpg",
+    "alt": "Screenshot halaman utama demo Shopify TigerLog Garage",
+    "description": "Demo storefront aksesori motor dengan identitas retro-industrial, custom Liquid sections, dan katalog produk.",
+    "tech": [
+      "Shopify",
+      "Horizon",
+      "Liquid",
+      "JSON",
+      "CSS"
+    ],
+    "role": "Proyek portofolio pribadi dengan bantuan AI",
+    "features": [
+      "Hero dan brand story bertema retro-industrial",
+      "Katalog produk, konfigurasi inventaris, FAQ dan custom sections",
+      "Tampilan responsif dan dokumentasi cart"
+    ],
+    "learning": "Praktik pengembangan storefront dan konfigurasi Shopify menggunakan alur kerja AI-assisted.",
+    "repository": "",
+    "demo": "",
+    "note": "Development store dengan tema draft, bukan proyek klien atau toko komersial; akses dibatasi. Screenshot storefront tersedia di atas."
+  },
+  {
     "id": "garudahub",
     "title": "GarudaHub",
     "category": "web",
