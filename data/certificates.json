@@ -1,5 +1,35 @@
 [
   {
+    "id": "hackerrank-software-engineer-intern",
+    "title": "Software Engineer Intern",
+    "issuer": "HackerRank",
+    "date": "12 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-software-engineer-intern.pdf",
+    "image": "assets/certificates/hackerrank-software-engineer-intern-preview.png",
+    "note": "Lulus uji sertifikasi peran Software Engineer Intern oleh HackerRank; bukan pengalaman magang."
+  },
+  {
+    "id": "hackerrank-rest-api-intermediate",
+    "title": "REST API (Intermediate)",
+    "issuer": "HackerRank",
+    "date": "12 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-rest-api-intermediate.pdf",
+    "image": "assets/certificates/hackerrank-rest-api-intermediate-preview.png",
+    "note": "Lulus ujian sertifikasi keterampilan REST API tingkat menengah."
+  },
+  {
+    "id": "hackerrank-sql-intermediate",
+    "title": "SQL (Intermediate)",
+    "issuer": "HackerRank",
+    "date": "12 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-sql-intermediate.pdf",
+    "image": "assets/certificates/hackerrank-sql-intermediate-preview.png",
+    "note": "Lulus ujian sertifikasi keterampilan SQL tingkat menengah."
+  },
+  {
     "id": "hackerrank-sql-basic",
     "title": "SQL (Basic)",
     "issuer": "HackerRank",
