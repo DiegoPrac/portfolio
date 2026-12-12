@@ -1,5 +1,45 @@
 [
   {
+    "id": "hackerrank-sql-basic",
+    "title": "SQL (Basic)",
+    "issuer": "HackerRank",
+    "date": "12 Desember 2026",
+    "category": "teknis",
+    "note": "Lulus ujian sertifikasi keterampilan SQL tingkat dasar.",
+    "image": "assets/certificates/hackerrank-sql-basic.png",
+    "file": "assets/certificates/hackerrank-sql-basic.png"
+  },
+  {
+    "id": "hackerrank-javascript-basic",
+    "title": "JavaScript (Basic)",
+    "issuer": "HackerRank",
+    "date": "12 Desember 2026",
+    "category": "teknis",
+    "note": "Lulus ujian sertifikasi keterampilan JavaScript tingkat dasar.",
+    "image": "assets/certificates/hackerrank-javascript-basic.png",
+    "file": "assets/certificates/hackerrank-javascript-basic.png"
+  },
+  {
+    "id": "hackerrank-problem-solving-basic",
+    "title": "Problem Solving (Basic)",
+    "issuer": "HackerRank",
+    "date": "12 Desember 2026",
+    "category": "teknis",
+    "note": "Lulus ujian sertifikasi pemecahan masalah tingkat dasar.",
+    "image": "assets/certificates/hackerrank-problem-solving-basic.png",
+    "file": "assets/certificates/hackerrank-problem-solving-basic.png"
+  },
+  {
+    "id": "hubspot-inbound",
+    "title": "Inbound Certified",
+    "issuer": "HubSpot Academy",
+    "date": "12 Desember 2026",
+    "category": "bisnis",
+    "note": "Sertifikasi metodologi inbound. Berlaku hingga 10 Januari 2029.",
+    "image": "assets/certificates/hubspot-inbound.png",
+    "file": "assets/certificates/hubspot-inbound.png"
+  },
+  {
     "id": "roboclash-2026-sumo",
     "title": "Juara 1 Sumo – RoboClash 2026",
     "issuer": "Laboratorium Pertanian Cerdas · Fasilkom UNEJ",
