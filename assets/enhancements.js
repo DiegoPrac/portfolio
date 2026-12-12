@@ -196,6 +196,12 @@ loadCertificates();
  let x=-12,y=-25,velocity=0,frame=0,last=0,visible=true,paused=reduced.matches,p=null,hover=null,hold=0;
  const models=[...document.querySelectorAll("[data-dva-model]")],switches=[...document.querySelectorAll("[data-dva-switch]")];
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ const arm=document.querySelector(".dva-wave-limb"),greeting=document.querySelector("#dva-greeting"),hello=document.querySelector("#dva-hello"),avatar=models.find(m=>m.dataset.dvaModel==="avatar");let waveTimer=0,lastWave=0;
+ function wave(message,force=false){if(!arm||!greeting||avatar?.hidden||!visible||document.hidden)return;if(!force&&performance.now()-lastWave<3200)return;lastWave=performance.now();clearTimeout(waveTimer);greeting.textContent=message;greeting.hidden=false;arm.classList.remove("is-waving");if(!reduced.matches&&!paused){void arm.offsetWidth;arm.classList.add("is-waving")}waveTimer=setTimeout(()=>{arm.classList.remove("is-waving");greeting.hidden=true},2000)}
+ hello?.addEventListener("click",()=>{if(avatar?.hidden)switches.find(b=>b.dataset.dvaSwitch==="avatar")?.click();wave("Halo! Senang bertemu denganmu.",true)});
+ stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")wave("Halo! Senang bertemu denganmu.")});
+ stage.addEventListener("focus",()=>wave("Halo! Senang bertemu denganmu."));
+
  function draw(){rig.style.transform="rotateX("+x+"deg) rotateY("+y+"deg)"}
  function active(){return visible&&!document.hidden&&!paused&&!reduced.matches}
  function request(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
@@ -222,8 +228,8 @@ loadCertificates();
  document.querySelector("#orbit-reset").addEventListener("click",reset);
  toggle.addEventListener("click",()=>{paused=!paused;hover=null;sync()});
  reduced.addEventListener("change",()=>{paused=reduced.matches;sync()});
- switches.forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.dvaSwitch;models.forEach(m=>m.hidden=m.dataset.dvaModel!==name);switches.forEach(s=>s.setAttribute("aria-pressed",String(s===b)));reset()}));
- if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;if(visible)request();else if(frame){cancelAnimationFrame(frame);frame=0}},{threshold:0}).observe(stage);
+ switches.forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.dvaSwitch;models.forEach(m=>m.hidden=m.dataset.dvaModel!==name);switches.forEach(s=>s.setAttribute("aria-pressed",String(s===b)));reset();if(name==="avatar")wave("Halo! Senang bertemu denganmu.",true);else{if(greeting)greeting.hidden=true;if(arm)arm.classList.remove("is-waving")}}));
+ if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;if(visible){request();if(!lastWave)wave("Halo! Senang bertemu denganmu.",true)}else if(frame){cancelAnimationFrame(frame);frame=0}},{threshold:0}).observe(stage);
  document.addEventListener("visibilitychange",()=>{last=0;if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else request()});
  draw();sync();
  const name=document.querySelector("#dva-project-title"),desc=document.querySelector("#dva-project-desc"),tech=document.querySelector("#dva-project-tech"),link=document.querySelector("#dva-project-link"),counter=document.querySelector("#dva-project-counter"),screen=document.querySelector("#dva-screen-title");
@@ -232,7 +238,7 @@ loadCertificates();
  let projects=[],index=0;
  function safeUrl(raw){try{const u=new URL(raw,location.href);return u.protocol==="https:"?u.href:null}catch{return null}}
  function render(){const item=projects[index];if(!item)return;name.textContent=item.title;screen.textContent=item.title;desc.textContent=item.description||"";tech.textContent=(Array.isArray(item.tech)?item.tech:[]).slice(0,5).join(" · ");counter.textContent=(index+1)+" / "+projects.length;const url=safeUrl(item.demo||item.repository||"");link.href=item.demo||item.repository?url||"#proyek":"#proyek";link.textContent=url&&(item.demo||item.repository)?(item.demo?"Buka demo ↗":"Buka repositori ↗"):"Lihat daftar proyek ↓";if(link.href.startsWith(location.origin+location.pathname+"#")){link.removeAttribute("target")}else{link.target="_blank";link.rel="noopener noreferrer"}prev.disabled=next.disabled=projects.length<2}
- function move(delta){if(projects.length){index=(index+delta+projects.length)%projects.length;render()}}
+ function move(delta){if(projects.length){index=(index+delta+projects.length)%projects.length;render();wave("Mari jelajahi proyek ini!",true)}}
  prev.addEventListener("click",()=>move(-1));next.addEventListener("click",()=>move(1));
  fetch(document.body.dataset.projectsUrl||"data/projects.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("projects");return r.json()}).then(data=>{if(!Array.isArray(data))throw Error("format");projects=data.filter(v=>v&&typeof v.title==="string");if(projects.length){index=Math.max(0,projects.findIndex(v=>v.id==="garudahub"));render()}}).catch(()=>{counter.textContent="Daftar proyek tersedia di bawah."});
 })();
