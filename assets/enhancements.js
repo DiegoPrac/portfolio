@@ -121,7 +121,7 @@ function renderCertificates() {
       element("time", "", cert.date),
       element("p", "certificate-note", cert.note),
     );
-    card.append(cover, copy);
+    const quickDownload = element("a", "text-link", "Unduh sertifikat ↓"); quickDownload.href = cert.file; quickDownload.download = cert.id + "." + cert.file.split(".").pop().split("?")[0]; copy.append(quickDownload); card.append(cover, copy);
     certificateList.append(card);
   });
   document.querySelector("#certificate-count").textContent =
@@ -142,7 +142,7 @@ function showCertificate(cert, trigger) {
   original.rel = "noopener";
   const download = element("a", "text-link", "Unduh dokumen ↓");
   download.href = cert.file;
-  download.download = cert.id + (cert.file.endsWith(".pdf") ? ".pdf" : ".jpg");
+  download.download = cert.id + "." + cert.file.split(".").pop().split("?")[0];
   const actions = element("div", "dialog-links");
   actions.append(original, download);
   content.append(
@@ -187,3 +187,21 @@ async function loadCertificates() {
   }
 }
 loadCertificates();
+
+/* 3D interaction: CSS transforms only, redraw on input, no permanent render loop. */
+(() => {
+const stage=document.querySelector(".orbit-stage"),cube=document.querySelector(".orbit-cube"),status=document.querySelector("#orbit-status");
+if(!stage||!cube)return;
+let x=-16,y=-28,p=null,frame=0;
+const labels=["Web · Laravel / JS","Data · SQL / MySQL","Design · Figma","AI · Gemini API"];
+function draw(){frame=0;cube.style.transform="rotateX("+x+"deg) rotateY("+y+"deg)";const angle=((Math.round(y/90)%4)+4)%4;const tilt=((x%360)+360)%360;status.textContent=tilt>45&&tilt<135?"Deploy · Git / Docker":tilt>225&&tilt<315?"Quality · Testing":labels[angle];}
+function request(){if(!frame)frame=requestAnimationFrame(draw)}
+function turn(dx,dy){x+=dx;y+=dy;request()}
+stage.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;p={id:e.pointerId,x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointermove",e=>{if(!p||p.id!==e.pointerId)return;turn(-(e.clientY-p.y)*.55,(e.clientX-p.x)*.55);p.x=e.clientX;p.y=e.clientY});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(event,()=>{p=null});
+stage.addEventListener("keydown",e=>{const m={ArrowLeft:[0,-30],ArrowRight:[0,30],ArrowUp:[-30,0],ArrowDown:[30,0]};if(m[e.key]){e.preventDefault();turn(...m[e.key])}});
+document.querySelectorAll("[data-turn]").forEach(b=>b.addEventListener("click",()=>turn(0,Number(b.dataset.turn)*90)));
+document.querySelector("#orbit-reset").addEventListener("click",()=>{x=-16;y=-28;request()});
+draw();
+})();
