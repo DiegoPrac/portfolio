@@ -1601,3 +1601,54 @@ html[data-theme="dark"] dialog::backdrop {
 .orbit-copy .orbit-index{display:inline-block;padding:4px 9px;border:1px solid #86e9df55;border-radius:50px;font:600 .67rem/1.5 monospace;color:#a8e9df}
 @media(max-width:760px){.orbit-stage{min-height:265px;--cube-size:145px}.orbit-stage::before,.orbit-stage::after{inset:8%;width:auto;height:auto}}
 @media(prefers-reduced-motion:reduce){.orbit-cube{will-change:auto}}
+
+/* DVA Universe — permanent identity, data-driven projects */
+.universe-panel{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);background:radial-gradient(ellipse at 80% 45%,#1b5265,transparent 58%),#101e2d}
+.universe-panel .orbit-copy{align-self:center}
+.universe-stage{min-height:370px;perspective:850px;isolation:isolate;overflow:hidden;touch-action:pan-y;--cube-size:138px}
+.universe-stage.is-dragging{cursor:grabbing}
+.universe-stage::before{inset:9%;transform:rotate(-20deg) scaleY(.62)}
+.universe-stage::after{width:82%;height:82%;transform:rotate(26deg) scaleY(.65)}
+.dva-rig{position:relative;width:210px;height:245px;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-25deg);pointer-events:none;will-change:transform}
+.dva-model[hidden]{display:none!important}
+.dva-model{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.dva-box{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translateZ(var(--z,0px));transform-style:preserve-3d}
+.dva-box>i{position:absolute;display:grid;place-items:center;font-style:normal;backface-visibility:hidden;border:1px solid #6b9faa;box-sizing:border-box;background:linear-gradient(145deg,#3c6d79,#1c3448);color:#b9fff4}
+.dva-box>.f,.dva-box>.b{width:var(--w);height:var(--h);left:0;top:0}
+.dva-box>.f{transform:translateZ(calc(var(--d)/2))}
+.dva-box>.b{transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:linear-gradient(140deg,#244b5a,#132c3c)}
+.dva-box>.l,.dva-box>.r{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d))/2);top:0;background:#234857}
+.dva-box>.l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.dva-box>.r{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.dva-box>.t,.dva-box>.u{width:var(--w);height:var(--d);left:0;top:calc((var(--h) - var(--d))/2)}
+.dva-box>.t{transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:#5a8c92}
+.dva-box>.u{transform:rotateX(-90deg) translateZ(calc(var(--h)/2));background:#142d3d}
+.dva-box.head>.f{background:#142d3d;border:3px solid #6c9ca6;padding:5px}
+.dva-visor{width:100%;height:65%;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:13px;background:#071b29;border:1px solid #56b2b5;box-shadow:inset 0 0 13px #2bb9aa33}
+.dva-visor b{width:13px;height:17px;border-radius:5px;background:#a0fff0;box-shadow:0 0 10px #7dffed}
+.dva-box.body>.f{background:linear-gradient(140deg,#325965,#162c3a);font:900 21px/1 monospace;letter-spacing:-.06em}
+.dva-box.body>.b{font:700 13px/1 monospace}
+.dva-box.badge>.f{font:700 9px/1 monospace;background:#102e3d;color:#a5fff3}
+.dva-box.base>.t{background:repeating-linear-gradient(0deg,transparent 0 14px,#84e2d51b 14px 15px),repeating-linear-gradient(90deg,transparent 0 14px,#84e2d51b 14px 15px),#183747}
+.dva-box.base>.f{font:700 8px/1 monospace;letter-spacing:.2em}
+.dva-box.screen>.f{background:#091d2a;border:3px solid #6f9aa4;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:2px;font:700 9px/1.15 monospace;overflow:hidden}
+.dva-box.screen>.f small{font:600 6px/1 monospace;color:#9fe8e2}
+.dva-box.screen>.b{font:700 11px/1 monospace}
+.dva-model .orbit-cube{position:absolute;top:52px;left:36px;transform:none;will-change:auto}
+.dva-model .orbit-face{gap:5px;padding:12px}
+.dva-model .orbit-face b{font-size:32px}
+.dva-model .orbit-face strong{font-size:12px}
+.dva-model .orbit-face small{font-size:9px}
+.dva-switch{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.dva-switch button,.dva-project-nav button{padding:8px 12px;border-radius:7px;border:1px solid #6b9baa;color:#d9f7f3;background:#193748;cursor:pointer;font:600 .75rem/1.3 system-ui}
+.dva-switch button[aria-pressed=true]{background:#9ce5db;color:#102b39;border-color:#9ce5db}
+.dva-switch button:focus-visible,.dva-project-nav button:focus-visible,.dva-project-link:focus-visible{outline:2px solid #9ce5db;outline-offset:3px}
+.dva-project-display{padding:14px 15px;border:1px solid #6b9baa55;background:#0e2331;border-radius:10px;margin-top:18px;max-width:440px}
+.dva-project-display strong{display:block;color:#f1fbff;font-size:.95rem;margin:5px 0}
+.dva-project-display p{color:#b5d8df;font-size:.75rem;line-height:1.45;margin:5px 0}
+.dva-project-nav{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dva-project-link{color:#a2f4e8;font-size:.75rem;text-decoration:underline}
+.dva-project-counter{color:#a1d8d4;font:600 .67rem/1 monospace}
+.dva-stage-caption{position:absolute;top:13px;left:13px;color:#a6dcd7;font:600 9px/1.3 monospace;letter-spacing:.12em;pointer-events:none}
+@media(max-width:760px){.universe-panel{grid-template-columns:1fr}.universe-stage{min-height:315px;order:-1}.dva-rig{scale:.84}.universe-stage::after{width:auto;height:auto}.dva-project-display{max-width:none}}
+@media(prefers-reduced-motion:reduce){.dva-rig{will-change:auto}}
