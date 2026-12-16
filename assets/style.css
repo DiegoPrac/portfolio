@@ -1698,8 +1698,9 @@ html[data-theme="dark"] dialog::backdrop {
 .mech-wave.is-waving{animation:mech-wave 1.65s ease-in-out both}
 @keyframes mech-wave{0%,100%{transform:rotateZ(0)}22%,78%{transform:rotateZ(122deg)}36%,64%{transform:rotateZ(147deg)}50%{transform:rotateZ(110deg)}}
 .universe-stage.is-ntd{background:radial-gradient(ellipse at 50% 52%,#60162c88,transparent 72%),#160e1a;box-shadow:inset 0 0 65px #ff205426}
-.universe-stage.is-transforming .dva-rig{animation:mech-pulse 1.6s ease-out both}
-@keyframes mech-pulse{0%,100%{filter:none}44%{filter:brightness(1.12)}}
+.universe-stage.is-transforming{animation:mech-pulse 1.45s ease-out both}
+@keyframes mech-pulse{0%,100%{outline-color:transparent}45%{outline-color:#ff527c88}}
+.universe-stage.is-transforming{outline:1px solid transparent;outline-offset:-2px}
 .mech-mode-hud{position:absolute;top:14px;right:12px;display:grid;gap:3px;text-align:right;color:#9eeacb;font:700 10px/1.35 monospace;letter-spacing:.1em;pointer-events:none}
 .mech-mode-hud small{font-size:8px;color:#a3b9c9}
 .is-ntd .mech-mode-hud{color:#ff7a99}
@@ -1708,3 +1709,5 @@ html[data-theme="dark"] dialog::backdrop {
 .mech-transform[aria-pressed=true]{background:#7c2341;color:#fff;border-color:#ed809f}
 @media(max-width:760px){.universe-stage{min-height:395px}.universe-stage .dva-rig{scale:.78}.mech-mode-hud{font-size:8px}.mech-mode-hud small{font-size:7px}.dva-stage-caption{font-size:8px}.mech-project-hud{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.mech-model *,.universe-stage,.universe-stage .dva-rig{transition:none!important;animation:none!important}}
+
+.mech-mode-hud[hidden]{display:none}.mech-dark>.b,.mech-dark>.l,.mech-dark>.r,.mech-dark>.t,.mech-dark>.u{background:linear-gradient(140deg,#48586b,#202d3b);border-color:#1a2736}.mech-base>.b,.mech-base>.l,.mech-base>.r,.mech-base>.u{background:#243947;border-color:#506e7f}
