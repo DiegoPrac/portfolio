@@ -1711,3 +1711,13 @@ html[data-theme="dark"] dialog::backdrop {
 @media(prefers-reduced-motion:reduce){.mech-model *,.universe-stage,.universe-stage .dva-rig{transition:none!important;animation:none!important}}
 
 .mech-mode-hud[hidden]{display:none}.mech-dark>.b,.mech-dark>.l,.mech-dark>.r,.mech-dark>.t,.mech-dark>.u{background:linear-gradient(140deg,#48586b,#202d3b);border-color:#1a2736}.mech-base>.b,.mech-base>.l,.mech-base>.r,.mech-base>.u{background:#243947;border-color:#506e7f}
+
+/* RX-0 rear equipment: twin propulsion pods, thrusters and stored beam-saber hilts. */
+.pack-chassis>.b{padding:5px;background:linear-gradient(145deg,#566576,#202c3b)}
+.pack-pod>.b{padding:1px;background:linear-gradient(145deg,#dbe3ea,#8495a8)}
+.pack-thruster>i{border-color:#8396a8}
+.mech-nozzle>i{background:linear-gradient(135deg,#6e8091,#2c3745);border:1px solid #9caab6}
+.mech-nozzle>.u{background:radial-gradient(circle,#0b1420 0 32%,#607382 35% 48%,#1a2532 51% 69%,#8797a7 71%);border-radius:28%}
+.pack-saber-grip>i{background:repeating-linear-gradient(0deg,#344454 0 3px,#788b9e 3px 4px);border-color:#2c3d4c}
+.pack-saber-cap>.t{background:#9fbbca}
+.pack-saber-ring>i{background:linear-gradient(135deg,#d5dfe7,#798fa2);border-color:#77889a}
