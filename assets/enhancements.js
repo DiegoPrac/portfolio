@@ -226,6 +226,7 @@ loadCertificates();
  stage.addEventListener("keydown",e=>{const keys={ArrowLeft:[0,-30],ArrowRight:[0,30],ArrowUp:[-30,0],ArrowDown:[30,0]};if(keys[e.key]){e.preventDefault();turn(...keys[e.key])}});
  document.querySelectorAll("[data-turn]").forEach(b=>b.addEventListener("click",()=>turn(0,Number(b.dataset.turn)*45)));
  document.querySelector("#orbit-reset").addEventListener("click",reset);
+ stage.addEventListener("dva:transform",()=>{hover=null;x=-7;y=Math.round(y/360)*360-8;velocity=0;hold=performance.now()+1800;draw();request()});
  toggle.addEventListener("click",()=>{paused=!paused;hover=null;sync()});
  reduced.addEventListener("change",()=>{paused=reduced.matches;sync()});
  switches.forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.dvaSwitch;models.forEach(m=>m.hidden=m.dataset.dvaModel!==name);switches.forEach(s=>s.setAttribute("aria-pressed",String(s===b)));reset();if(name==="avatar")wave("Halo! Senang bertemu denganmu.",true);else{if(greeting)greeting.hidden=true;if(arm)arm.classList.remove("is-waving")}}));
