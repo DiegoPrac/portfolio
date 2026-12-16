@@ -1,5 +1,175 @@
 [
   {
+    "id": "hackerrank-problem-solving-intermediate",
+    "title": "Problem Solving (Intermediate)",
+    "issuer": "HackerRank",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-problem-solving-intermediate.pdf",
+    "image": "assets/certificates/hackerrank-problem-solving-intermediate-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "hackerrank-node-basic",
+    "title": "Node (Basic)",
+    "issuer": "HackerRank",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-node-basic.pdf",
+    "image": "assets/certificates/hackerrank-node-basic-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "simplilearn-introduction-to-cloud-computing",
+    "title": "Introduction to Cloud Computing",
+    "issuer": "Simplilearn SkillUp",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-introduction-to-cloud-computing.pdf",
+    "image": "assets/certificates/simplilearn-introduction-to-cloud-computing-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "simplilearn-ethical-generative-ai-in-software-engineering",
+    "title": "Ethical Generative AI in Software Engineering",
+    "issuer": "Simplilearn SkillUp",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-ethical-generative-ai-in-software-engineering.pdf",
+    "image": "assets/certificates/simplilearn-ethical-generative-ai-in-software-engineering-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "simplilearn-devsecops-for-beginners-course",
+    "title": "DevSecOps for Beginners Course",
+    "issuer": "Simplilearn SkillUp",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-devsecops-for-beginners-course.pdf",
+    "image": "assets/certificates/simplilearn-devsecops-for-beginners-course-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "simplilearn-introduction-to-kubernetes",
+    "title": "Introduction to Kubernetes",
+    "issuer": "Simplilearn SkillUp",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-introduction-to-kubernetes.pdf",
+    "image": "assets/certificates/simplilearn-introduction-to-kubernetes-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "simplilearn-getting-started-with-docker",
+    "title": "Getting Started with Docker",
+    "issuer": "Simplilearn SkillUp",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-getting-started-with-docker.pdf",
+    "image": "assets/certificates/simplilearn-getting-started-with-docker-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "simplilearn-generative-ai-software-development",
+    "title": "Generative AI Software Development",
+    "issuer": "Simplilearn SkillUp",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-generative-ai-software-development.pdf",
+    "image": "assets/certificates/simplilearn-generative-ai-software-development-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "simplilearn-advanced-git-concepts",
+    "title": "Advanced Git Concepts",
+    "issuer": "Simplilearn SkillUp",
+    "date": "15 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-advanced-git-concepts.pdf",
+    "image": "assets/certificates/simplilearn-advanced-git-concepts-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "hackerrank-frontend-developer-react",
+    "title": "Frontend Developer (React)",
+    "issuer": "HackerRank",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-frontend-developer-react.pdf",
+    "image": "assets/certificates/hackerrank-frontend-developer-react-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "hackerrank-react-basic",
+    "title": "React (Basic)",
+    "issuer": "HackerRank",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-react-basic.pdf",
+    "image": "assets/certificates/hackerrank-react-basic-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "hackerrank-sql-advanced",
+    "title": "SQL (Advanced)",
+    "issuer": "HackerRank",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-sql-advanced.pdf",
+    "image": "assets/certificates/hackerrank-sql-advanced-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "hackerrank-javascript-intermediate",
+    "title": "JavaScript (Intermediate)",
+    "issuer": "HackerRank",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-javascript-intermediate.pdf",
+    "image": "assets/certificates/hackerrank-javascript-intermediate-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "hackerrank-python-basic",
+    "title": "Python (Basic)",
+    "issuer": "HackerRank",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-python-basic.pdf",
+    "image": "assets/certificates/hackerrank-python-basic-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "hackerrank-css-basic",
+    "title": "CSS (Basic)",
+    "issuer": "HackerRank",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/hackerrank-css-basic.pdf",
+    "image": "assets/certificates/hackerrank-css-basic-preview.jpg",
+    "note": "Lulus uji sertifikasi keterampilan HackerRank."
+  },
+  {
+    "id": "simplilearn-github-basics",
+    "title": "GitHub Basics",
+    "issuer": "Simplilearn SkillUp",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-github-basics.pdf",
+    "image": "assets/certificates/simplilearn-github-basics-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
+    "id": "simplilearn-github-copilot-fundamentals",
+    "title": "GitHub Copilot Fundamentals",
+    "issuer": "Simplilearn SkillUp",
+    "date": "14 Desember 2026",
+    "category": "teknis",
+    "file": "assets/certificates/simplilearn-github-copilot-fundamentals.pdf",
+    "image": "assets/certificates/simplilearn-github-copilot-fundamentals-preview.jpg",
+    "note": "Sertifikat penyelesaian kursus daring Simplilearn SkillUp."
+  },
+  {
     "id": "hackerrank-software-engineer-intern",
     "title": "Software Engineer Intern",
     "issuer": "HackerRank",
