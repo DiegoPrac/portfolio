@@ -1663,3 +1663,48 @@ html[data-theme="dark"] dialog::backdrop {
 .dva-greeting[hidden]{display:none}
 @media(max-width:760px){.header-inner{gap:7px}.language-button{padding:7px 6px;font-size:.65rem}.dva-greeting{max-width:112px;font-size:.67rem;right:6px;top:31px}}
 @media(prefers-reduced-motion:reduce){.dva-wave-limb.is-waving{animation:none!important}}
+
+/* RX-0 DVA fan-inspired mecha — lightweight native CSS geometry, no external model. */
+.universe-stage{min-height:495px;background:radial-gradient(ellipse at 50% 50%,#44657344,transparent 69%),#0b1624;transition:background .8s,box-shadow .8s}
+.universe-stage .dva-rig{width:260px;height:365px;scale:1.03;transform-style:preserve-3d}
+.universe-stage .dva-model[data-dva-model=core] .orbit-cube{top:113px;left:61px}
+.mech-model{--frame-color:#2b4050;--frame-edge:#526574;--frame-glow:transparent}
+.mech-model[data-mode=ntd]{--frame-color:#ff275b;--frame-edge:#ffd4e2;--frame-glow:#ff174eaa}
+.mech-part>i{border:1px solid #8695a6;box-shadow:inset 0 0 0 2px #a4b0b522;overflow:hidden}
+.mech-armor>.f{background:linear-gradient(135deg,#f6f8fa 0%,#d1dae2 58%,#a2b2c1 100%);color:#1b2836}
+.mech-armor>.b{background:linear-gradient(135deg,#c6d1da,#8395a8);color:#253548}
+.mech-armor>.l,.mech-armor>.r{background:linear-gradient(145deg,#d6e0e7,#718496)}
+.mech-armor>.t{background:#f2f6f8}.mech-armor>.u{background:#65798d}
+.mech-dark>i{background:linear-gradient(140deg,#48586b,#202d3b);border-color:#1a2736}
+.mech-frame>i{background:var(--frame-color);border-color:var(--frame-edge);box-shadow:0 0 12px var(--frame-glow),inset 0 0 9px var(--frame-glow);transition:background .55s,border-color .55s,box-shadow .55s}
+.mech-frame>.b,.mech-frame>.l,.mech-frame>.r,.mech-frame>.t,.mech-frame>.u{background:var(--frame-color)}
+.mech-panel-lines{position:absolute;inset:7% 10%;border:1px solid #34465a55;clip-path:polygon(0 0,100% 0,100% 83%,76% 100%,0 100%);background:linear-gradient(155deg,transparent 26%,#40546525 27%,transparent 29%),linear-gradient(0deg,transparent 14%,#61768b66 15%,transparent 17%)}
+.mech-dark .mech-panel-lines{border-color:#9baab34d;background:linear-gradient(0deg,transparent 15%,#8da9bf4c 16%,transparent 20%)}
+.mech-base>i{background:linear-gradient(135deg,#1b3144,#233c4c);border-color:#506e7f;font:700 8px/1 monospace;letter-spacing:.12em;color:#c8e9ea}
+.mech-base>.t{background:repeating-linear-gradient(0deg,transparent 0 13px,#81acbd21 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,#81acbd21 13px 14px),#263947}
+.mech-shift{transition:transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--delay,0ms)}
+.mech-model[data-mode=ntd] .mech-shift{transform:translate3d(var(--dx,0px),var(--dy,0px),calc(var(--z) + var(--dz,0px)))}
+.mech-armor.chest-l>.f,.mech-armor.chest-r>.f,.helmet-face>.f{padding:0}
+.mech-part svg{width:100%;height:100%;display:block}
+.mech-ntd-face{opacity:0;transition:opacity .25s .55s}.mech-normal-face{opacity:1;transition:opacity .25s .55s}
+.mech-model[data-mode=ntd] .mech-normal-face{opacity:0}.mech-model[data-mode=ntd] .mech-ntd-face{opacity:1}
+.mech-horns{position:absolute;left:130px;top:41px;width:0;height:0;transform:translateZ(41px);transform-style:preserve-3d}
+.mech-fin{position:absolute;bottom:0;left:-6px;width:12px;height:50px;background:linear-gradient(90deg,#8998a5,#fafafa 42%,#c4d1db);clip-path:polygon(45% 0,100% 69%,72% 100%,18% 100%,0 66%);transform-origin:50% 92%;transition:transform .55s .65s,background .5s .65s}
+.mech-fin-center{position:absolute;bottom:-3px;left:-5px;width:10px;height:16px;background:#dfe6ed;clip-path:polygon(50% 0,100% 55%,50% 100%,0 55%)}
+.mech-model[data-mode=ntd] .fin-left{transform:rotateZ(-58deg);background:linear-gradient(90deg,#9f781b,#ffe27e,#b78b20)}
+.mech-model[data-mode=ntd] .fin-right{transform:rotateZ(58deg);background:linear-gradient(90deg,#9f781b,#ffe27e,#b78b20)}
+.mech-model[data-mode=ntd] .mech-fin-center{background:#efc74c}
+.mech-wave{transform-origin:64px 116px 0}
+.mech-wave.is-waving{animation:mech-wave 1.65s ease-in-out both}
+@keyframes mech-wave{0%,100%{transform:rotateZ(0)}22%,78%{transform:rotateZ(122deg)}36%,64%{transform:rotateZ(147deg)}50%{transform:rotateZ(110deg)}}
+.universe-stage.is-ntd{background:radial-gradient(ellipse at 50% 52%,#60162c88,transparent 72%),#160e1a;box-shadow:inset 0 0 65px #ff205426}
+.universe-stage.is-transforming .dva-rig{animation:mech-pulse 1.6s ease-out both}
+@keyframes mech-pulse{0%,100%{filter:none}44%{filter:brightness(1.12)}}
+.mech-mode-hud{position:absolute;top:14px;right:12px;display:grid;gap:3px;text-align:right;color:#9eeacb;font:700 10px/1.35 monospace;letter-spacing:.1em;pointer-events:none}
+.mech-mode-hud small{font-size:8px;color:#a3b9c9}
+.is-ntd .mech-mode-hud{color:#ff7a99}
+.mech-project-hud{position:absolute;bottom:29px;right:13px;text-align:right;display:grid;gap:3px;color:#d9f5ef;font:600 11px/1.4 monospace;max-width:60%;pointer-events:none}
+.mech-project-hud small{font-size:8px;letter-spacing:.11em;color:#92b8c1}
+.mech-transform[aria-pressed=true]{background:#7c2341;color:#fff;border-color:#ed809f}
+@media(max-width:760px){.universe-stage{min-height:395px}.universe-stage .dva-rig{scale:.78}.mech-mode-hud{font-size:8px}.mech-mode-hud small{font-size:7px}.dva-stage-caption{font-size:8px}.mech-project-hud{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mech-model *,.universe-stage,.universe-stage .dva-rig{transition:none!important;animation:none!important}}
