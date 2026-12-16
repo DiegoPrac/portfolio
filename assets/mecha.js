@@ -5,7 +5,7 @@
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
  let ntd=false,busy=false,timer=0,ctx=null,master=null,activeNodes=[],enabled=true;
  try{enabled=localStorage.getItem("dva-mecha-sound")!=="off"}catch{}
- function setSound(){sound.textContent=enabled?"Suara: aktif":"Suara: nonaktif";sound.setAttribute("aria-pressed",String(enabled));if(master&&ctx)master.gain.setTargetAtTime(enabled?.18:0,ctx.currentTime,.035)}
+ function setSound(){sound.textContent=enabled?"Suara: aktif":"Suara: nonaktif";sound.setAttribute("aria-pressed",String(enabled));if(master&&ctx)master.gain.setTargetAtTime(enabled ? .18 : 0,ctx.currentTime,.035)}
  setSound();
  sound.addEventListener("click",()=>{enabled=!enabled;try{localStorage.setItem("dva-mecha-sound",enabled?"on":"off")}catch{}setSound()});
  function stopAudio(){for(const n of activeNodes){try{n.stop()}catch{}}activeNodes=[]}
@@ -22,7 +22,7 @@
  }catch(e){/* visual transform stays available even if audio is blocked */}}
  function update(){model.dataset.mode=ntd?"ntd":"unicorn";stage.classList.toggle("is-ntd",ntd&&!model.hidden);transform.setAttribute("aria-pressed",String(ntd));transform.textContent=ntd?"Transform · Unicorn":"Transform · NT-D";modeLabel.textContent=ntd?"NT-D / DESTROY MODE":"UNICORN MODE";modeHud.querySelector("small").textContent=ntd?"PSYCHO-FRAME / ACTIVE":"PSYCHO-FRAME / STANDBY"}
  function finish(){busy=false;transform.disabled=false;stage.classList.remove("is-transforming")}
- transform.addEventListener("click",()=>{if(busy)return;if(model.hidden)avatarButton?.click();ntd=!ntd;update();cue(ntd);if(reduced.matches)return;busy=true;transform.disabled=true;stage.classList.add("is-transforming");clearTimeout(timer);timer=setTimeout(finish,1450)});
+ transform.addEventListener("click",()=>{if(busy)return;if(model.hidden)avatarButton?.click();stage.dispatchEvent(new Event("dva:transform"));ntd=!ntd;update();cue(ntd);if(reduced.matches)return;busy=true;transform.disabled=true;stage.classList.add("is-transforming");clearTimeout(timer);timer=setTimeout(finish,1450)});
  avatarButton?.addEventListener("click",()=>{modeHud.hidden=false;update()});
  coreButton?.addEventListener("click",()=>{stage.classList.remove("is-ntd");modeHud.hidden=true;stopAudio()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAudio()});
