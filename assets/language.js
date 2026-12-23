@@ -14,6 +14,7 @@
  languageButton.setAttribute("aria-label",language==="en"?"Switch to Indonesian":"Ganti ke bahasa Inggris");
  languageButton.addEventListener("click",()=>{const next=language==="en"?"id":"en";try{localStorage.setItem("dva-language",next)}catch{}const u=new URL(location.href);u.searchParams.set("lang",next);location.assign(u.href)});
  if(language!=="en")return;
+ document.querySelectorAll('a[download][href*="-ID.pdf"]').forEach(link=>{link.href=link.href.replace("-ID.pdf","-EN.pdf")});
  const months={"Januari":"January","Februari":"February","Maret":"March","April":"April","Mei":"May","Juni":"June","Juli":"July","Agustus":"August","September":"September","Oktober":"October","November":"November","Desember":"December"};
  function tr(raw){const s=raw.trim().replace(/\s+/g," ");if(dictionary.has(s))return dictionary.get(s);
   const number=s.match(/^(\d+) (proyek|dokumen)$/);if(number)return number[1]+" "+(number[2]==="proyek"?"projects":"documents");
@@ -31,5 +32,5 @@
  function translateAttrs(el){for(const attr of attrs){const val=el.getAttribute(attr);if(val){const next=tr(val);if(next!==val)el.setAttribute(attr,next)}}}
  function translateTree(root){if(root.nodeType===3){if(!root.parentElement?.closest("script,style,textarea,[contenteditable]"))translateText(root);return}if(root.nodeType!==1&&root.nodeType!==9)return;if(root.nodeType===1&&root.matches("script,style,textarea,[contenteditable]")){translateAttrs(root);return}const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement?.closest("script,style,textarea,[contenteditable]")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});let node;while(node=walker.nextNode())translateText(node);if(root.nodeType===1)translateAttrs(root);root.querySelectorAll("[aria-label],[alt],[placeholder]").forEach(translateAttrs)}
  function begin(){translateTree(document.body);document.title=tr(document.title);document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(m=>m.content=tr(m.content));new MutationObserver(records=>{for(const rec of records){if(rec.type==="characterData")translateTree(rec.target);else if(rec.type==="attributes")translateAttrs(rec.target);else rec.addedNodes.forEach(translateTree)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs})}
- fetch("data/translations-en.json?v=20261216-rx0v6").then(r=>{if(!r.ok)throw Error("translation");return r.json()}).then(data=>{for(const [k,v] of Object.entries(data))dictionary.set(k,v)}).catch(()=>{}).finally(begin);
+ fetch("data/translations-en.json?v=20261223-eng").then(r=>{if(!r.ok)throw Error("translation");return r.json()}).then(data=>{for(const [k,v] of Object.entries(data))dictionary.set(k,v)}).catch(()=>{}).finally(begin);
 })();

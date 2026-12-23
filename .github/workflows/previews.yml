@@ -1,74 +1,27 @@
-name: Capture project previews
+name: Portfolio QA
 on:
   push:
-    branches: [feat/engineering-projects-20261223]
-    paths: ['.github/workflows/previews.yml']
+    branches: [main, 'feat/engineering-projects-20261223']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  preview:
+  portfolio:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-          extensions: sqlite3, pdo_sqlite
       - run: |
-          mkdir -p assets
           npm install --no-save playwright@1.57.0
           npx playwright install chromium
-          for repo in LabTrack ryvo-ai-portfolio; do
-            mkdir "$repo"
-            sha=5616382269fd23208e5faa35eab98cc7b7323d13
-            if [ "$repo" = ryvo-ai-portfolio ];then sha=13eec07b5f11d53079d13990912cb7d8714906d3;fi
-            curl --fail -Ls "https://codeload.github.com/DiegoPrac/$repo/tar.gz/$sha" | tar xz -C "$repo" --strip-components=1
-          done
-          (cd ryvo-ai-portfolio && PORT=3000 npm start) &
-          cd LabTrack
-          cp .env.example .env
-          export DB_CONNECTION=sqlite DB_DATABASE=$PWD/database/database.sqlite SESSION_DRIVER=file CACHE_STORE=file
-          touch "$DB_DATABASE"
-          composer install -q --no-interaction --no-progress
-          php artisan key:generate
-          php artisan migrate --seed --force
-          php artisan serve --port=8082 &
-          cd ..
-          sleep 3
-          node <<'JS'
-          const {chromium}=require("playwright");
-          (async()=>{
-            const b=await chromium.launch()
-            const p=await b.newPage({viewport:{width:1366,height:768}})
-            for(const [id,path] of [["ai-lab","3000/"],["labtrack","8082/devices"]]){
-              const resp=await p.goto("http://127.0.0.1:"+path);
-              console.log(id,resp.status(),await p.title())
-              if(!resp.ok()) throw Error(id)
-              await p.screenshot({path:"assets/"+id+".jpg",quality:85})
-            }
-            await b.close()
-          })().catch(e=>{console.error(e);process.exit(1)})
-          JS
-      - uses: actions/upload-artifact@v4
+          python -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node .github/check-site.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: previews
-          path: assets/*.jpg
-  store:
-    needs: preview
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
-        with:
-          name: previews
-          path: assets
-      - run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/ai-lab.jpg assets/labtrack.jpg
-          git commit -m 'docs: capture AI Lab and LabTrack on an isolated runner'
-          git push
+          name: site-screens
+          path: captures/
