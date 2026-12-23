@@ -14,7 +14,7 @@
  languageButton.setAttribute("aria-label",language==="en"?"Switch to Indonesian":"Ganti ke bahasa Inggris");
  languageButton.addEventListener("click",()=>{const next=language==="en"?"id":"en";try{localStorage.setItem("dva-language",next)}catch{}const u=new URL(location.href);u.searchParams.set("lang",next);location.assign(u.href)});
  if(language!=="en")return;
- document.querySelectorAll('a[download][href*="-ID.pdf"]').forEach(link=>{link.href=link.href.replace("-ID.pdf","-EN.pdf")});
+ document.querySelectorAll('a[download][href*="-ID.pdf"]').forEach(link=>{link.setAttribute("href",link.getAttribute("href").replace("-ID.pdf","-EN.pdf"))});
  const months={"Januari":"January","Februari":"February","Maret":"March","April":"April","Mei":"May","Juni":"June","Juli":"July","Agustus":"August","September":"September","Oktober":"October","November":"November","Desember":"December"};
  function tr(raw){const s=raw.trim().replace(/\s+/g," ");if(dictionary.has(s))return dictionary.get(s);
   const number=s.match(/^(\d+) (proyek|dokumen)$/);if(number)return number[1]+" "+(number[2]==="proyek"?"projects":"documents");

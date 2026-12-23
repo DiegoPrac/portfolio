@@ -21,6 +21,7 @@ async function run() {
       assert.equal(docs.length,2)
       for(const url of docs) {
         assert(url.includes('-'+lang.toUpperCase()+'.pdf'),url)
+        assert.equal(new URL(url).origin,new URL(base).origin)
         const response = await page.request.get(url)
         assert.equal((await response.body()).subarray(0,5).toString(),'%PDF-')
       }
