@@ -1,7 +1,7 @@
 name: Portfolio QA
 on:
   push:
-    branches: [main, 'feat/engineering-projects-20261223']
+    branches: [main, 'fix/verified-project-links-20261223']
   workflow_dispatch:
 permissions:
   contents: read

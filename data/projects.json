@@ -69,7 +69,7 @@
     "learning": "Eksperimen integrasi model teks dan gambar dengan jalur tinjauan manusia.",
     "role": "Prototipe portofolio pribadi",
     "repository": "https://github.com/DiegoPrac/ryvo-ai-portfolio",
-    "demo": "",
+    "demo": "https://ryvo-ai-portfolio-production.up.railway.app/",
     "note": ""
   },
   {
@@ -171,7 +171,7 @@
     ],
     "learning": "MVC, Eloquent ORM, pengujian otomatis, Git dan keamanan web.",
     "repository": "https://github.com/DiegoPrac/garuda-hub-laravel",
-    "demo": "https://garudahub-demo.my.id",
+    "demo": "",
     "note": "Ilustrasi alur, bukan screenshot."
   },
   {

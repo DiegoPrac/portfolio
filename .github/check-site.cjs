@@ -38,10 +38,11 @@ async function run() {
         assert(overflow<=1)
         for(let i=0;i<4;i++) {
           const card=cards.nth(i)
-          assert.equal(await card.locator('a').first().getAttribute('href'),projects[i].repository)
+          assert.equal(await card.locator('a').first().getAttribute('href'),projects[i].demo || projects[i].repository)
           await card.locator('button.detail-button').click({timeout:6000})
           await page.locator('#project-dialog[open]').waitFor({timeout:4000})
           assert.equal(await page.locator('#dialog-title').textContent(),projects[i].title)
+          assert.equal(await page.locator('#dialog-content a[href="'+projects[i].repository+'"]').count(),1)
           await page.keyboard.press('Escape')
         }
       }
