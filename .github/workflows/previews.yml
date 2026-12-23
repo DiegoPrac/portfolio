@@ -1,0 +1,27 @@
+name: Portfolio QA
+on:
+  push:
+    branches: [main, 'feat/engineering-projects-20261223']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node .github/check-site.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-screens
+          path: captures/

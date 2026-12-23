@@ -1,5 +1,102 @@
 [
   {
+    "id": "explorenusa",
+    "title": "ExploreNusa",
+    "label": "FEATURED · FULL STACK",
+    "category": "web",
+    "image": "assets/explorenusa.jpg",
+    "alt": "Tampilan aplikasi ExploreNusa",
+    "description": "Temukan 30 destinasi Indonesia di peta, susun jadwal harian, dan hitung biaya perjalanan per orang.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Leaflet"
+    ],
+    "features": [
+      "Simpan tempat dan beri ulasan dengan akun pribadi.",
+      "Tandai tiket yang belum diketahui agar estimasi biaya tetap jelas."
+    ],
+    "learning": "Fokus teknis pada otorisasi di server dan perhitungan biaya. Lima uji unit dan enam uji Playwright lulus.",
+    "role": "Proyek pribadi dengan bantuan AI",
+    "repository": "https://github.com/DiegoPrac/explorenusa",
+    "demo": "",
+    "note": "Mount Bromo · Hugo van den Bos · CC BY 2.0 · Wikimedia Commons"
+  },
+  {
+    "id": "datapulse",
+    "title": "DataPulse",
+    "label": "FEATURED · DATA ENGINEERING",
+    "category": "web",
+    "image": "assets/datapulse.jpg",
+    "alt": "Tampilan aplikasi DataPulse",
+    "description": "Temukan baris tidak valid dan ID ganda dalam berkas transaksi CSV atau JSON sebelum menyusun laporan.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "TypeScript"
+    ],
+    "features": [
+      "Proses data di latar belakang dan simpan berkas asli.",
+      "Telusuri hasil per baris, saring grafik, lalu ekspor data."
+    ],
+    "learning": "Median waktu worker 5,85 detik untuk 100.000 baris sintetis dalam tiga uji. Metode dan rencana kueri tersedia di GitHub.",
+    "role": "Proyek pribadi dengan bantuan AI",
+    "repository": "https://github.com/DiegoPrac/datapulse",
+    "demo": "",
+    "note": ""
+  },
+  {
+    "id": "ai-lab",
+    "title": "AI Lab",
+    "label": "AI · PROTOTYPES",
+    "category": "web",
+    "image": "assets/ai-lab.jpg",
+    "alt": "Tampilan aplikasi AI Lab",
+    "description": "Dua prototipe untuk menjawab pertanyaan pelanggan dan memilah sampah berdasarkan foto.",
+    "tech": [
+      "JavaScript",
+      "Node.js",
+      "Gemini"
+    ],
+    "features": [
+      "Ambil kebijakan toko fiktif yang relevan untuk setiap pertanyaan.",
+      "Tampilkan kategori sampah dan saran penanganan."
+    ],
+    "learning": "Eksperimen integrasi model teks dan gambar dengan jalur tinjauan manusia.",
+    "role": "Prototipe portofolio pribadi",
+    "repository": "https://github.com/DiegoPrac/ryvo-ai-portfolio",
+    "demo": "",
+    "note": ""
+  },
+  {
+    "id": "labtrack",
+    "title": "LabTrack",
+    "label": "BACKEND · DOCKER",
+    "category": "web",
+    "image": "assets/labtrack.jpg",
+    "alt": "Tampilan aplikasi LabTrack",
+    "description": "Catat lokasi, kategori, dan status perangkat laboratorium melalui aplikasi inventaris.",
+    "tech": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Docker"
+    ],
+    "features": [
+      "Tambah, sunting, dan hapus catatan perangkat.",
+      "Simpan data MySQL di volume persisten."
+    ],
+    "learning": "Latihan memisahkan aplikasi Laravel dan basis data dalam dua kontainer yang terhubung lewat jaringan Docker.",
+    "role": "Proyek kuliah Administrasi Sistem",
+    "repository": "https://github.com/DiegoPrac/LabTrack",
+    "demo": "",
+    "note": ""
+  },
+  {
     "id": "bombobites-shopify",
     "title": "BomboBites — Shopify Demo Store",
     "category": "web",
